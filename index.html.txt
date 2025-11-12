@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Car Breizh</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <h1>CAR <span class="red">BREIZH</span></h1>
+  <p><em>Voyages en Bretagne</em></p>
+
+  <div id="auth">
+    <div class="section">
+      <h2>Créer un compte</h2>
+      <input type="text" id="new-user" placeholder="Nom d'utilisateur">
+      <input type="password" id="new-pass" placeholder="Mot de passe">
+      <select id="new-role">
+        <option value="conducteur">Conducteur</option>
+        <option value="technicien">Technicien</option>
+      </select>
+      <button id="create-account">Créer le compte</button>
+    </div>
+
+    <div class="section">
+      <h2>Connexion</h2>
+      <input type="text" id="login-user" placeholder="Nom d'utilisateur">
+      <input type="password" id="login-pass" placeholder="Mot de passe">
+      <button id="login-btn">Se connecter</button>
+    </div>
+  </div>
+
+  <div id="app" style="display:none;">
+    <h2 id="welcome"></h2>
+
+    <div class="section" id="itineraire-section">
+      <h3>Ajouter un itinéraire</h3>
+      <input type="text" id="chauffeur" placeholder="Chauffeur">
+      <input type="date" id="date">
+      <input type="text" id="depart" placeholder="Départ">
+      <input type="text" id="arrivee" placeholder="Arrivée">
+      <select id="statut">
+        <option>Actif</option>
+        <option>Perturbé</option>
+        <option>Suspendu</option>
+      </select>
+      <button id="btn-itineraire">Ajouter</button>
+      <table id="itineraire-table">
+        <thead><tr><th>Chauffeur</th><th>Date</th><th>Départ</th><th>Arrivée</th><th>Statut</th><th>❌</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="section" id="ticket-section">
+      <h3>Tickets passagers</h3>
+      <input type="text" id="nom" placeholder="Nom du passager">
+      <input type="date" id="ticket-date">
+      <input type="text" id="ticket-depart" placeholder="Départ">
+      <input type="text" id="ticket-arrivee" placeholder="Destination">
+      <input type="text" id="siege" placeholder="Siège">
+      <button id="btn-ticket">Ajouter ticket</button>
+      <div id="tickets-container"></div>
+    </div>
+
+    <div class="section" id="carnet-section">
+      <h3>Carnet de bord</h3>
+      <input type="text" id="cb-conducteur" placeholder="Conducteur">
+      <input type="date" id="cb-date">
+      <input type="text" id="cb-itineraire" placeholder="Itinéraire">
+      <input type="text" id="cb-meteo" placeholder="Météo">
+      <textarea id="cb-observations" placeholder="Observations"></textarea>
+      <button id="btn-carnet">Ajouter</button>
+      <table id="carnet-table">
+        <thead><tr><th>Conducteur</th><th>Date</th><th>Itinéraire</th><th>Météo</th><th>Observations</th><th>❌</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="section" id="travaux-section">
+      <h3>Travaux véhicules</h3>
+      <input type="text" id="tech" placeholder="Technicien">
+      <input type="text" id="immat" placeholder="Immatriculation">
+      <input type="text" id="km" placeholder="Kilométrage">
+      <input type="text" id="type" placeholder="Type de travaux">
+      <input type="text" id="pieces" placeholder="Pièces utilisées">
+      <button id="btn-travaux">Ajouter</button>
+      <table id="travaux-table">
+        <thead><tr><th>Technicien</th><th>Immatriculation</th><th>Km</th><th>Type</th><th>Pièces</th><th>❌</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

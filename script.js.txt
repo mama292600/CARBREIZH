@@ -1,0 +1,58 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const users = [];
+
+  document.getElementById("create-account").onclick = () => {
+    const username = document.getElementById("new-user").value;
+    const password = document.getElementById("new-pass").value;
+    const role = document.getElementById("new-role").value;
+    users.push({ username, password, role });
+    alert("Compte créé !");
+  };
+
+  document.getElementById("login-btn").onclick = () => {
+    const username = document.getElementById("login-user").value;
+    const password = document.getElementById("login-pass").value;
+    const user = users.find(u => u.username === username && u.password === password);
+    if (user) {
+      document.getElementById("auth").style.display = "none";
+      document.getElementById("app").style.display = "block";
+      document.getElementById("welcome").textContent = `Bienvenue ${user.username} (${user.role})`;
+    } else {
+      alert("Identifiants incorrects");
+    }
+  };
+
+  const addRow = (tableId, values) => {
+    const table = document.querySelector(`#${tableId} tbody`);
+    const row = document.createElement("tr");
+    values.forEach(val => {
+      const cell = document.createElement("td");
+      cell.textContent = val;
+      row.appendChild(cell);
+    });
+    const deleteCell = document.createElement("td");
+    deleteCell.textContent = "❌";
+    deleteCell.style.cursor = "pointer";
+    deleteCell.onclick = () => row.remove();
+    row.appendChild(deleteCell);
+    table.appendChild(row);
+  };
+
+  document.getElementById("btn-itineraire").onclick = () => {
+    const chauffeur = document.getElementById("chauffeur").value;
+    const date = document.getElementById("date").value;
+    const depart = document.getElementById("depart").value;
+    const arrivee = document.getElementById("arrivee").value;
+    const statut = document.getElementById("statut").value;
+    addRow("itineraire-table", [chauffeur, date, depart, arrivee, statut]);
+  };
+
+  document.getElementById("btn-ticket").onclick = () => {
+    const nom = document.getElementById("nom").value;
+    const date = document.getElementById("ticket-date").value;
+    const depart = document.getElementById("ticket-depart").value;
+    const arrivee = document.getElementById("ticket-arrivee").value;
+    const siege = document.getElementById("siege").value;
+    const ticketDiv = document.createElement("div");
+    ticketDiv.innerHTML = `
+      <p><strong>${nom}</strong> - ${date
